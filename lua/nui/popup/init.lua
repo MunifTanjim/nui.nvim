@@ -315,9 +315,9 @@ function Popup:unmount()
 
   self.border:unmount()
 
-  self:_buf_destroy()
-
   self:_close_window()
+
+  self:_buf_destroy()
 
   self._.loading = false
   self._.mounted = false
