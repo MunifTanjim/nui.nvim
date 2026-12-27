@@ -40,6 +40,26 @@ describe("nui.popup", function()
     end
   end)
 
+  it("wipes a focused popup buffer even when no buffers are listed", function()
+    local current_buf = vim.api.nvim_get_current_buf()
+    local was_listed = vim.bo[current_buf].buflisted
+    vim.bo[current_buf].buflisted = false
+
+    local popup_buf
+    local ok, err = pcall(function()
+      popup = Popup({ enter = true, position = "50%", size = 15 })
+      popup:mount()
+      popup_buf = popup.bufnr
+      popup:unmount()
+    end)
+
+    vim.bo[current_buf].buflisted = was_listed
+    assert(ok, err)
+
+    eq(current_buf, vim.api.nvim_get_current_buf())
+    eq(false, vim.api.nvim_buf_is_valid(popup_buf))
+  end)
+
   it("supports o.bufnr (unmanaed buffer)", function()
     local bufnr = vim.api.nvim_create_buf(false, true)
 
